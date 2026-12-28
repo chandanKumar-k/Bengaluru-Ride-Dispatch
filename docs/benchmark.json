@@ -1,0 +1,12 @@
+{
+  "seed": 560100,
+  "batches": 1000,
+  "requests": 6000,
+  "improved_batches": 312,
+  "tied_batches": 688,
+  "greedy_total_pickup_seconds": 5965137,
+  "optimized_total_pickup_seconds": 5727736,
+  "greedy_mean_minutes_per_rider": 16.57,
+  "optimized_mean_minutes_per_rider": 15.91,
+  "reduction_percent": 3.98
+}
