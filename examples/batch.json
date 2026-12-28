@@ -1,0 +1,10 @@
+{
+  "scenario": 0,
+  "closed": [],
+  "offline": [],
+  "rides": [
+    {"pickup": 8, "drop": 7, "vehicle": 0},
+    {"pickup": 13, "drop": 15, "vehicle": 0},
+    {"pickup": 0, "drop": 5, "vehicle": 0}
+  ]
+}
