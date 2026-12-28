@@ -1,109 +1,44 @@
+// Original four-integer pipe interface, now using the shared, checked solver.
+// Compile with engine/dispatch.cpp. No other files needed at runtime.
+#include "engine/dispatch.h"
 #include <iostream>
-#include <vector>
+#include <sstream>
 #include <string>
-#include <queue>
-#include <climits>
-
-using namespace std;
-
-struct Road { 
-    int destinationNode; 
-    int travelTimeMinutes; 
-};
-
-class BangaloreMap {
-private:
-    int totalNodes;
-    vector<vector<Road>> adjacencyList;
-
-public:
-    BangaloreMap(int nodes) {
-        totalNodes = nodes;
-        adjacencyList.resize(nodes);
-    }
-
-    void addRoad(int source, int dest, int time) {
-        adjacencyList[source].push_back({dest, time});
-        adjacencyList[dest].push_back({source, time});
-    }
-
-    int findShortestPath(int sourceNode, int destinationNode, vector<int>& pathSequence) {
-        vector<int> travelTimes(totalNodes, INT_MAX);
-        vector<int> parentNode(totalNodes, -1);
-        priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> minHeap;
-
-        travelTimes[sourceNode] = 0;
-        minHeap.push({0, sourceNode});
-
-        while (!minHeap.empty()) {
-            int currentTime = minHeap.top().first;
-            int currentNode = minHeap.top().second;
-            minHeap.pop();
-
-            if (currentTime > travelTimes[currentNode]) continue;
-
-            for (const auto& road : adjacencyList[currentNode]) {
-                int nextNode = road.destinationNode;
-                int timeToNext = road.travelTimeMinutes;
-
-                if (travelTimes[currentNode] + timeToNext < travelTimes[nextNode]) {
-                    travelTimes[nextNode] = travelTimes[currentNode] + timeToNext;
-                    parentNode[nextNode] = currentNode;
-                    minHeap.push({travelTimes[nextNode], nextNode});
-                }
-            }
-        }
-
-        if (travelTimes[destinationNode] == INT_MAX) return -1;
-
-        int traceNode = destinationNode;
-        while (traceNode != -1) {
-            pathSequence.insert(pathSequence.begin(), traceNode);
-            traceNode = parentNode[traceNode];
-        }
-
-        return travelTimes[destinationNode];
-    }
-};
+#include <vector>
+#include <algorithm>
 
 int main() {
-    ios_base::sync_with_stdio(false); 
-    cin.tie(NULL);
-
-    // Initializing our new expanded 8-node urban transportation network
-    BangaloreMap banyanCityMap(8);
-    
-    // Core E-City Grid Clusters
-    banyanCityMap.addRoad(0, 1, 7);   // PESU <-> Toll Gate (7 mins)
-    banyanCityMap.addRoad(0, 2, 10);  // PESU <-> NICE Road (10 mins)
-    banyanCityMap.addRoad(1, 3, 25);  // Toll Gate <-> Silk Board (25 mins traffic)
-    banyanCityMap.addRoad(2, 3, 14);  // NICE Road <-> Silk Board (14 mins bypass)
-    
-    // Central Connectivity Links
-    banyanCityMap.addRoad(3, 4, 8);   // Silk Board <-> HSR Layout (8 mins)
-    banyanCityMap.addRoad(3, 5, 12);  // Silk Board <-> Koramangala (12 mins)
-    banyanCityMap.addRoad(4, 5, 10);  // HSR Layout <-> Koramangala (10 mins)
-    banyanCityMap.addRoad(5, 7, 18);  // Koramangala <-> Indiranagar (18 mins)
-    banyanCityMap.addRoad(3, 6, 35);  // Silk Board <-> Majestic Central (35 mins)
-    banyanCityMap.addRoad(6, 7, 22);  // Majestic <-> Indiranagar (22 mins)
-
-    int pickup, drop, d1_loc, d2_loc;
-    while (cin >> pickup >> drop >> d1_loc >> d2_loc) {
-        vector<int> path1, path2;
-        int time1 = banyanCityMap.findShortestPath(d1_loc, pickup, path1);
-        int time2 = banyanCityMap.findShortestPath(d2_loc, pickup, path2);
-
-        int best_driver = (time1 <= time2) ? 1 : 2;
-        int pickup_time = (best_driver == 1) ? time1 : time2;
-
-        vector<int> tripPath;
-        int trip_time = banyanCityMap.findShortestPath(pickup, drop, tripPath);
-
-        cout << best_driver << "|" << pickup_time << "|" << trip_time << "|";
-        for (size_t i = 0; i < tripPath.size(); i++) {
-            cout << tripPath[i] << (i == tripPath.size() - 1 ? "" : ",");
-        }
-        cout << "\n" << flush;
+    reset_graph(8);
+    const int roads[][3] = {
+        {0,1,7},{0,2,10},{1,3,25},{2,3,14},{3,4,8},
+        {3,5,12},{4,5,10},{5,7,18},{3,6,35},{6,7,22}
+    };
+    for (int i = 0; i < 10; ++i) {
+        auto [a,b,minutes] = roads[i];
+        add_arc(a,b,minutes*60,1,i);
+        add_arc(b,a,minutes*60,1,i);
     }
-    return 0;
+    std::string line;
+    while (std::getline(std::cin, line)) {
+        std::istringstream input(line);
+        int pickup, drop, d1, d2;
+        std::string extra;
+        if (!(input >> pickup >> drop >> d1 >> d2) || input >> extra ||
+            std::min({pickup,drop,d1,d2}) < 0 || std::max({pickup,drop,d1,d2}) > 7) {
+            std::cout << "ERROR|expected four node IDs in 0..7" << std::endl;
+            continue;
+        }
+        // The original graph is undirected, so one search serves all three queries.
+        route_from(pickup, 0);
+        int first = seconds_to(d1), second = seconds_to(d2);
+        std::cout << (first <= second ? 1 : 2) << '|' << std::min(first,second)/60
+                  << '|' << seconds_to(drop)/60 << '|';
+        std::vector<int> path;
+        for (int v = drop; v != -1; v = previous(v)) path.push_back(v);
+        for (auto it = path.rbegin(); it != path.rend(); ++it) {
+            if (it != path.rbegin()) std::cout << ',';
+            std::cout << *it;
+        }
+        std::cout << std::endl;
+    }
 }
