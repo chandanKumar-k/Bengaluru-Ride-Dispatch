@@ -1,0 +1,397 @@
+/* Milo shares the map's semantic color palette in both themes. */
+#miloLaunch {
+  position: fixed;
+  bottom: 24px;
+  right: 23px;
+  gap: 9px;
+  border-radius: 30px;
+  padding: 0 18px 0 14px;
+  height: 48px;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  box-shadow:
+    0 4px 20px #020c1b30,
+    0 0 0 1px #0001;
+}
+#miloLaunch,
+#miloSend {
+  background: var(--bright);
+  color: var(--on-primary);
+}
+#miloLaunch:hover,
+#miloSend:hover:not(:disabled) {
+  background: var(--primary-hover);
+  color: var(--on-primary);
+}
+#milo[hidden],
+#milo [hidden] {
+  display: none;
+}
+#milo {
+  position: fixed;
+  z-index: 10;
+  right: 22px;
+  bottom: 22px;
+  width: min(392px, calc(100% - 32px));
+  height: min(565px, calc(100vh - var(--head) - 44px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 22px;
+  background: var(--page);
+  border: 1px solid var(--dialog-border);
+  box-shadow:
+    0 18px 60px #01071638,
+    0 2px 12px #01071619;
+  animation: miloEnter 0.18s ease-out;
+}
+@keyframes miloEnter {
+  from {
+    transform: translateY(9px);
+    opacity: 0.3;
+  }
+}
+.miloHead,
+.miloBar,
+#miloForm,
+.miloMark {
+  display: flex;
+  align-items: center;
+}
+.miloHead {
+  gap: 6px;
+  padding: 16px 13px 15px 18px;
+}
+.miloMark {
+  background: var(--picked);
+  color: var(--bright);
+  width: 41px;
+  height: 41px;
+  border-radius: 14px;
+  justify-content: center;
+}
+.miloTitle {
+  display: grid;
+  flex: 1;
+  margin-left: 5px;
+  gap: 2px;
+}
+.miloTitle b {
+  font:
+    700 1.18rem/1.1 Space,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.miloTitle span {
+  color: var(--muted);
+  font-size: 0.77rem;
+}
+.miloHead button {
+  width: 33px;
+  height: 33px;
+  color: var(--icon);
+  border-radius: 10px;
+}
+.miloHead button:hover {
+  background: var(--hover);
+}
+.miloBar {
+  gap: 9px;
+  font-size: 0.77rem;
+  font-weight: 550;
+  background: var(--sim-fill);
+  color: var(--bright);
+  border-block: 1px solid var(--sim-border);
+  padding: 10px 18px;
+  line-height: 1.35;
+}
+#miloScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding: 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll) transparent;
+}
+#miloWelcome {
+  padding: 6px 3px 0;
+}
+#miloWelcome h2 {
+  font-size: 1.46rem;
+}
+#miloWelcome p {
+  margin: 7px 0 18px;
+  font-size: 0.9rem;
+  line-height: 1.54;
+}
+.miloTopics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.miloTopics button {
+  border: 1px solid var(--card-line);
+  color: var(--ink);
+  border-radius: 14px;
+  background: var(--surface);
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  text-align: left;
+  font-size: 0.84rem;
+  line-height: 1.3;
+  gap: 12px;
+  padding: 14px 12px;
+  letter-spacing: -0.015em;
+}
+.miloTopics button svg {
+  color: var(--bright);
+  width: 19px;
+  height: 19px;
+}
+.miloTopics button:hover,
+#miloNext button:hover {
+  background: var(--picked);
+  border-color: var(--bright);
+}
+#miloLog {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.miloMessage {
+  padding: 11px 14px;
+  border-radius: 17px;
+  max-width: 96%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 0.882rem;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  font-variant-numeric: tabular-nums;
+}
+.miloMessage.rider {
+  align-self: flex-end;
+  background: var(--bright);
+  color: var(--on-primary);
+  border-bottom-right-radius: 4px;
+  font-weight: 540;
+}
+.miloMessage.guide {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--card-line);
+  border-bottom-left-radius: 4px;
+}
+#miloNext {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+#miloNext:not(:empty) {
+  margin-top: 14px;
+}
+#miloNext button {
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  font-size: 0.785rem;
+  min-height: 34px;
+  padding: 7px 12px;
+  color: var(--button-text);
+  gap: 5px;
+}
+#miloNext .miloAction {
+  background: var(--picked);
+  color: var(--bright);
+  border-color: var(--sim-border);
+}
+.miloBottom {
+  padding: 10px 16px 14px;
+}
+#miloForm {
+  border: 1px solid var(--input-border);
+  border-radius: 17px;
+  padding: 7px 8px 7px 14px;
+  background: var(--raised);
+  gap: 8px;
+  align-items: flex-end;
+}
+#miloForm:focus-within {
+  border-color: var(--bright);
+}
+#miloInput {
+  resize: none;
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  max-height: 96px;
+  outline: 0;
+  border: 0;
+  margin: 0;
+  color: var(--ink);
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 22px;
+  padding: 7px 0;
+  scrollbar-width: thin;
+}
+#miloInput::placeholder {
+  color: var(--muted);
+}
+#miloSend {
+  height: 36px;
+  width: 36px;
+  flex: none;
+  border-radius: 12px;
+}
+#miloSend:disabled {
+  opacity: 1;
+  background: var(--hover);
+  color: var(--muted);
+}
+.miloHint {
+  color: var(--muted);
+  font-size: 0.7rem;
+  margin-top: 10px;
+  text-align: center;
+}
+@media (min-width: 801px) {
+  #mapZoom {
+    bottom: 90px;
+  }
+  #mapInfo {
+    right: 158px;
+  }
+  #miloLaunch[aria-expanded='true'] {
+    visibility: hidden;
+  }
+}
+@media (min-width: 801px) and (max-width: 1040px) {
+  #miloLaunch {
+    right: 13px;
+    width: 47px;
+    height: 47px;
+    padding: 0;
+  }
+  #miloLaunch span {
+    display: none;
+  }
+  #mapInfo {
+    right: 68px;
+  }
+  #milo {
+    right: 12px;
+    width: min(382px, calc(100vw - 365px - 24px));
+  }
+}
+@media (max-width: 800px) {
+  #miloLaunch {
+    position: static;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  #miloLaunch span {
+    display: none;
+  }
+  #miloLaunch svg {
+    width: 21px;
+    height: 21px;
+  }
+  #milo {
+    top: calc(var(--miloTop, 0px) + 66px);
+    right: 10px;
+    bottom: auto;
+    height: min(
+      570px,
+      calc(var(--miloVisible, 100dvh) - 136px - env(safe-area-inset-bottom))
+    );
+  }
+  #miloInput {
+    font-size: 16px;
+  }
+}
+@media (max-width: 470px) {
+  .sim {
+    display: none;
+  }
+  #milo {
+    width: calc(100% - 16px);
+    right: 8px;
+  }
+}
+@media (max-width: 340px) {
+  #miloLaunch {
+    width: 31px;
+    height: 31px;
+  }
+  #tools {
+    gap: 2px;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  .miloTopics button {
+    font-size: 0.78rem;
+  }
+}
+@media (max-height: 620px) {
+  .miloHead {
+    padding: 8px 12px;
+  }
+  .miloMark {
+    width: 33px;
+    height: 33px;
+  }
+  .miloBar {
+    padding: 5px 12px;
+  }
+  .miloBottom {
+    padding: 5px 12px 9px;
+  }
+  .miloHint {
+    display: none;
+  }
+  #miloScroll {
+    padding: 12px;
+  }
+  #milo {
+    height: calc(100dvh - 20px);
+    bottom: 10px;
+  }
+}
+@media (max-height: 620px) and (max-width: 800px) {
+  #milo {
+    top: calc(var(--miloTop, 0px) + 6px);
+    height: calc(var(--miloVisible, 100dvh) - 12px);
+  }
+}
+#milo.compact {
+  top: calc(var(--miloTop, 0px) + 6px);
+  height: calc(var(--miloVisible, 100dvh) - 12px);
+}
+#milo.compact .miloHint,
+#milo.compact .miloBar {
+  display: none;
+}
+#milo.compact .miloHead {
+  padding-block: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #milo {
+    animation: none;
+  }
+}
+
+.miloMessage.fromModel::before {
+  content: 'Local AI';
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 650;
+  font-size: 0.72rem;
+  color: var(--bright);
+}
