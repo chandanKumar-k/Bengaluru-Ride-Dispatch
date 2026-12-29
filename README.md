@@ -2,6 +2,8 @@
 
 A C++17 dispatch simulator for 32 Bengaluru landmarks, 70 road connections and 14 fictional drivers. Compare routes, match multiple riders to cars, then run the plan on an interactive map.
 
+![Dark dashboard showing the 9.8 km route from Jayanagar to Indiranagar, a ₹186 Mini fare and a six-minute pickup](docs/dispatch-dark.jpg)
+
 **Open `index.html` to start.** The file includes the routing engine, map, fonts and icons. The simulation runs offline in a modern browser without Python, a compiler, an API key or a separate executable.
 
 ## Quick start on Windows
@@ -35,6 +37,8 @@ Try a conversation with the original fleet in normal traffic.
 3. Ask “What about an XL?” and select **Preview ride**. Check the new price and driver in Dispatch. Only **Dispatch ride** starts the simulation.
 4. Open Milo again and ask “Where is my cab?” The live strip updates as the simulation clock runs. A chat reply records the estimates at the time you asked.
 
+![Milo compares Mini fares from PESU E-City Campus to Silk Board in normal traffic, at rush hour and in rain](docs/milo-rain.jpg)
+
 The default guide runs inside the HTML file. It recognizes the map’s 32 landmarks, common aliases and follow-up questions in English. It looks up app instructions using TF-IDF similarity and gets actual simulated estimates from the same graph and fleet planner as the dashboard. It can miss unfamiliar wording. Try the name on the map, **List landmarks**, **Compare batch** or **How do I cancel?** Chat history is held in memory. Closing the panel keeps it, while reloading the page or resetting the simulation clears it.
 
 ### Optional local AI for open-ended questions
@@ -58,6 +62,8 @@ If a model reply fails, run `ollama list` to check the exact model name. Start O
 2. Select **Dispatch → Batch mode → Load sample**. Each rider needs a Mini.
 3. Compare the two strategies. The table shows the time from each driver's starting point to pickup.
 4. Select **Dispatch 3 matched rides**. Watch the cars move, change playback speed or use **Trips** to skip to arrival. Check **Analytics** for the completed fares and a CSV export.
+
+![Light-mode map of three matched rides with combined pickup times of 61 minutes for nearest-first and 32 minutes for optimized matching](docs/batch-dispatch-light.jpg)
 
 | Pickup | Nearest available in request order | Optimized together |
 | --- | --- | --- |
